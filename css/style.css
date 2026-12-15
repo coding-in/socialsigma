@@ -3,7 +3,8 @@
    Core Stylesheet & Design System
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+/* Google Fonts are loaded with <link> + preconnect in each page's <head>
+   (faster than @import, which waits for this file to download first). */
 
 /* --- Theme Tokens --- */
 :root {
@@ -1166,7 +1167,8 @@ section.section-padding {
   align-items: center;
 }
 
-.about-content h3 {
+.about-content h3,
+.about-content .about-heading {
   font-size: 2.3rem;
   margin-bottom: 1.5rem;
   letter-spacing: -0.02em;
@@ -2199,6 +2201,44 @@ section.section-padding {
   align-items: center;
   color: rgba(255, 255, 255, 0.4);
   font-size: 0.85rem;
+}
+
+.footer-offerings-link {
+  color: var(--lime);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.footer-offerings-link:hover,
+.footer-offerings-link:focus-visible {
+  opacity: 0.75;
+}
+
+/* --- Accessibility helpers --- */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100001;
+  padding: 12px 20px;
+  background: var(--lime);
+  color: #05070a;
+  font-weight: 700;
+  border-radius: 10px;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
 }
 
 /* --- Scroll Reveal States (JS added class) --- */

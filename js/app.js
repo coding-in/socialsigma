@@ -389,13 +389,12 @@ function initHeader() {
     toggle.classList.toggle('active');
     menu.classList.toggle('active');
     
-    // Toggle menu icon shape
+    // Toggle menu icon shape and tell screen readers whether the menu is open
     const icon = toggle.querySelector('i');
-    if (menu.classList.contains('active')) {
-      icon.className = 'fas fa-times';
-    } else {
-      icon.className = 'fas fa-bars';
-    }
+    const isOpen = menu.classList.contains('active');
+    icon.className = isOpen ? 'fas fa-times' : 'fas fa-bars';
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
   });
   
   // Close menu on link click
@@ -404,6 +403,8 @@ function initHeader() {
       toggle.classList.remove('active');
       menu.classList.remove('active');
       toggle.querySelector('i').className = 'fas fa-bars';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
       
       // Update active state
       links.forEach(l => l.classList.remove('active'));
@@ -486,10 +487,10 @@ function renderPortfolio() {
         
         <!-- Action Buttons -->
         <div class="project-card-actions">
-          <a href="${p.instagramLink}" target="_blank" class="project-btn project-btn-insta" aria-label="Visit Instagram Profile">
+          <a href="${p.instagramLink}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-insta" aria-label="Visit Instagram Profile">
             <i class="fab fa-instagram"></i> Instagram
           </a>
-          <a href="${p.websiteLink}" target="_blank" class="project-btn project-btn-web" aria-label="Visit Live Website">
+          <a href="${p.websiteLink}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-web" aria-label="Visit Live Website">
             <i class="fas fa-globe"></i> Website
           </a>
         </div>
@@ -1073,10 +1074,10 @@ function renderShowcase() {
         
         <!-- Action Buttons -->
         <div class="project-card-actions">
-          <a href="${p.instagramLink}" target="_blank" class="project-btn project-btn-insta" aria-label="Visit Instagram Profile">
+          <a href="${p.instagramLink}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-insta" aria-label="Visit Instagram Profile">
             <i class="fab fa-instagram"></i> Instagram
           </a>
-          <a href="${p.websiteLink}" target="_blank" class="project-btn project-btn-web" aria-label="Visit Live Website">
+          <a href="${p.websiteLink}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-web" aria-label="Visit Live Website">
             <i class="fas fa-globe"></i> Website
           </a>
         </div>
