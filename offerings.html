@@ -11,13 +11,17 @@
   <meta property="og:description" content="From paid ads to drone shoots – explore every service we offer and see how Social Sigma can elevate your brand.">
   <meta property="og:url" content="https://www.socialsigma.in/offerings.html">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Social Sigma">
+  <meta property="og:image" content="https://www.socialsigma.in/assets/logo.jpg">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://www.socialsigma.in/offerings.html">
+  <meta name="theme-color" content="#05070a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/logo-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/logo-icon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -697,6 +701,17 @@
       flex-shrink: 0;
     }
 
+    /* Skip link for keyboard users */
+    .skip-link { position: absolute; left: 1rem; top: -100px; z-index: 100001; padding: 12px 20px; background: var(--lime); color: #05070a; font-weight: 700; border-radius: 10px; text-decoration: none; }
+    .skip-link:focus { top: 1rem; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+
+    /* Only hide the system cursor where the rocket cursor can actually follow a mouse */
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      body, body * { cursor: revert !important; }
+      #cursor-rocket { display: none !important; }
+    }
+
     @keyframes tickerScroll {
       from { transform: translateX(0); }
       to   { transform: translateX(-50%); }
@@ -709,25 +724,27 @@
   <div class="scroll-progress" id="scroll-progress"></div>
   <canvas id="star-canvas"></canvas>
   <canvas id="rocket-canvas"></canvas>
-  <div id="cursor-rocket"><i class="fas fa-rocket"></i></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="cursor-rocket" aria-hidden="true"><i class="fas fa-rocket"></i></div>
 
   <!-- HEADER -->
   <header class="site-header" id="site-header">
     <a href="index.html" class="header-logo" id="nav-logo-link">
-      <img src="assets/logo-white.svg" alt="Social Sigma" onerror="this.src='assets/logo.svg'">
+      <img src="assets/logo-white.svg" alt="Social Sigma home" width="240" height="60" onerror="this.src='assets/logo.svg'">
     </a>
     <div class="header-right">
       <a href="index.html" class="btn-header-back" id="btn-back-home">
         <i class="fas fa-arrow-left"></i>
         <span>Back to Home</span>
       </a>
-      <a href="https://wa.me/917900033017?text=Hi%20Social%20Sigma!%20I%20saw%20your%20offerings%20and%20would%20like%20to%20know%20more." target="_blank" class="btn-whatsapp-header" id="btn-wa-header">
+      <a href="https://wa.me/917900033017?text=Hi%20Social%20Sigma!%20I%20saw%20your%20offerings%20and%20would%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-header" id="btn-wa-header">
         <i class="fab fa-whatsapp"></i>
         Chat Now
       </a>
     </div>
   </header>
 
+  <main id="main-content">
   <!-- HERO -->
   <section class="hero" id="hero-section">
     <canvas id="threejs-canvas"></canvas>
@@ -750,7 +767,7 @@
         From performance ads to drone shoots — Social Sigma is your one-stop powerhouse for brand growth, digital presence, and result-driven marketing.
       </p>
       <div class="hero-ctas">
-        <a href="https://wa.me/917900033017?text=Hi%20Social%20Sigma!%20I%20want%20to%20discuss%20services%20for%20my%20business." target="_blank" class="btn-whatsapp-hero" id="btn-wa-hero">
+        <a href="https://wa.me/917900033017?text=Hi%20Social%20Sigma!%20I%20want%20to%20discuss%20services%20for%20my%20business." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-hero" id="btn-wa-hero">
           <i class="fab fa-whatsapp"></i>
           Connect on WhatsApp
         </a>
@@ -1105,7 +1122,7 @@
           <p style="margin-bottom:1.5rem">Whether you're starting from scratch or scaling an existing brand, Social Sigma brings the strategy, creativity, and technology to make it happen — fast.</p>
           <p style="color:var(--lime); font-family:var(--font-heading); font-size:0.9rem; font-weight:700; margin-bottom:0.5rem">Gurgaon's Best Creative Agency</p>
           <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:1.5rem">Serving brands across India | hello@socialsigma.in</p>
-          <a href="https://wa.me/917900033017?text=Hi%21%20I%20want%20to%20launch%20my%20brand%20with%20Social%20Sigma." target="_blank" class="btn-whatsapp-hero" id="btn-wa-why" style="display:inline-flex;">
+          <a href="https://wa.me/917900033017?text=Hi%21%20I%20want%20to%20launch%20my%20brand%20with%20Social%20Sigma." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-hero" id="btn-wa-why" style="display:inline-flex;">
             <i class="fab fa-whatsapp"></i>
             Let's Talk Now
           </a>
@@ -1121,7 +1138,7 @@
       <h2 class="cta-title">Your Brand Deserves the <span style="color:var(--lime)">Sigma</span> Treatment</h2>
       <p class="cta-desc">Stop blending in. Social Sigma crafts brands that <em>dikhte hain</em> — and because they're visible, they <em>bikte hain</em>. Let's build something powerful together.</p>
       <div class="cta-buttons">
-        <a href="https://wa.me/917900033017?text=Hi%20Social%20Sigma!%20I%20want%20to%20grow%20my%20brand.%20Let%27s%20connect!" target="_blank" class="btn-whatsapp-cta" id="btn-wa-cta">
+        <a href="https://wa.me/917900033017?text=Hi%20Social%20Sigma!%20I%20want%20to%20grow%20my%20brand.%20Let%27s%20connect!" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-cta" id="btn-wa-cta">
           <i class="fab fa-whatsapp"></i>
           Connect on WhatsApp
         </a>
@@ -1165,6 +1182,8 @@
   </section>
 
   <!-- FOOTER -->
+  </main>
+
   <footer class="site-footer" id="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -1185,33 +1204,35 @@
         <div class="footer-col">
           <h4>Connect</h4>
           <ul class="footer-links">
-            <li><a href="https://wa.me/917900033017" target="_blank" id="footer-wa-link">WhatsApp Us</a></li>
+            <li><a href="https://wa.me/917900033017" target="_blank" rel="noopener noreferrer" id="footer-wa-link">WhatsApp Us</a></li>
             <li><a href="mailto:hello@socialsigma.in" id="footer-email-link">hello@socialsigma.in</a></li>
-            <li><a href="https://www.instagram.com/socialsigma.in/" target="_blank" id="footer-ig-link">Instagram</a></li>
-            <li><a href="https://www.facebook.com/socialsigma.in" target="_blank" id="footer-fb-link">Facebook</a></li>
-            <li><a href="https://www.behance.net/social_sigma" target="_blank" id="footer-be-link">Behance</a></li>
+            <li><a href="https://www.instagram.com/socialsigma.in/" target="_blank" rel="noopener noreferrer" id="footer-ig-link">Instagram</a></li>
+            <li><a href="https://www.facebook.com/socialsigma.in" target="_blank" rel="noopener noreferrer" id="footer-fb-link">Facebook</a></li>
+            <li><a href="https://www.behance.net/social_sigma" target="_blank" rel="noopener noreferrer" id="footer-be-link">Behance</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2026 Social Sigma. All rights reserved. | Gurgaon, India</p>
         <div class="footer-socials">
-          <a href="https://www.facebook.com/socialsigma.in" target="_blank" class="footer-social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com/socialsigma.in/" target="_blank" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          <a href="https://www.behance.net/social_sigma" target="_blank" class="footer-social-link" aria-label="Behance"><i class="fab fa-behance"></i></a>
-          <a href="https://wa.me/917900033017" target="_blank" class="footer-social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="https://www.facebook.com/socialsigma.in" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/socialsigma.in/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.behance.net/social_sigma" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Behance"><i class="fab fa-behance"></i></a>
+          <a href="https://wa.me/917900033017" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
         </div>
       </div>
     </div>
   </footer>
 
   <!-- FLOATING WHATSAPP -->
-  <a href="https://wa.me/917900033017?text=Hi%20Social%20Sigma!%20I%20want%20to%20know%20more%20about%20your%20services." target="_blank" class="floating-whatsapp" id="floating-wa-btn" aria-label="Chat on WhatsApp">
+  <a href="https://wa.me/917900033017?text=Hi%20Social%20Sigma!%20I%20want%20to%20know%20more%20about%20your%20services." target="_blank" rel="noopener noreferrer" class="floating-whatsapp" id="floating-wa-btn" aria-label="Chat on WhatsApp">
     <div class="wa-ripple"></div>
     <i class="fab fa-whatsapp"></i>
     <span>Chat on WhatsApp</span>
   </a>
 
+  <!-- Three.js loaded at the end of the page so it no longer blocks the first paint -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>
   // ===== CUSTOM ROCKET CURSOR =====
   const cursorEl = document.getElementById('cursor-rocket');
